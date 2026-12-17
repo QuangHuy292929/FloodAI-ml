@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv*/
+*.zip
+# Dữ liệu và mô hình huấn luyện từ bộ dữ liệu bên thứ ba: tái tạo bằng download_data.py và train.py
+moderation/data/
+moderation/model/*.joblib
+# Dữ liệu và đầu ra của LISFLOOD (rất lớn)
+datasets/
+work/
+results/
+*.nc

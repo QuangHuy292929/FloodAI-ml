@@ -1,0 +1,7 @@
+.venv*
+__pycache__
+*.zip
+runs
+reports
+vgtb_flow
+lisflood_glofas/tests

@@ -1,0 +1,24 @@
+{
+  "workdir": "work",
+  "results_dir": "results",
+  "lisflood_command": ["lisflood"],
+  "run_timeout_s": 3600,
+  "rain": { "sample_step_deg": 0.1, "e0_factor": 1.25, "es0_factor": 1.0 },
+  "catchments": [
+    {
+      "name": "vu_gia_thu_bon",
+      "base_settings": "settings/vu_gia_thu_bon.xml",
+      "grid": { "lat_min": 14.8, "lat_max": 16.2, "lon_min": 107.2, "lon_max": 108.7, "step": 0.05 },
+      "stations": [
+        { "code": "nong_son", "latitude": 15.725, "longitude": 108.025 },
+        { "code": "thanh_my", "latitude": 15.725, "longitude": 107.775 }
+      ],
+      "state_variables": ["lz", "uz"],
+      "state_out_glob": "*end.nc",
+      "state_rename": ["end\.nc$", "avin.nc"],
+      "discharge_file": "dis.nc",
+      "discharge_var": "dis",
+      "step_time_of_day": "06:00"
+    }
+  ]
+}

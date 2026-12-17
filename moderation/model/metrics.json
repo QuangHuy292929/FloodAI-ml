@@ -1,0 +1,119 @@
+{
+ "trained_at": "2026-12-17T17:54:41.247844+00:00",
+ "tasks": {
+  "toxic": {
+   "source": "ViCTSD (tarudesu/ViCTSD) - nhãn Toxicity",
+   "n_train": 7000,
+   "n_dev": 1976,
+   "n_test": 989,
+   "removed_duplicates_vs_train": {
+    "dev": 24,
+    "test": 11
+   },
+   "positive_rate_test": 0.1102,
+   "roc_auc": 0.8527,
+   "pr_auc": 0.5155,
+   "thresholds_from_dev": {
+    "review": 0.1129,
+    "reject": 0.9317
+   },
+   "at_review": {
+    "threshold": 0.1129,
+    "precision": 0.2143,
+    "recall": 0.9083,
+    "f1": 0.3468,
+    "flagged_rate": 0.4671
+   },
+   "at_reject": {
+    "threshold": 0.9317,
+    "precision": 0.9444,
+    "recall": 0.156,
+    "f1": 0.2677,
+    "flagged_rate": 0.0182
+   },
+   "at_0.5": {
+    "threshold": 0.5,
+    "precision": 0.4341,
+    "recall": 0.5138,
+    "f1": 0.4706,
+    "flagged_rate": 0.1304
+   }
+  },
+  "abusive": {
+   "source": "ViHSD (visolex/ViHSD) - nhãn label_id>=1 (xúc phạm hoặc thù ghét)",
+   "n_train": 24046,
+   "n_dev": 2342,
+   "n_test": 5857,
+   "removed_duplicates_vs_train": {
+    "dev": 330,
+    "test": 823
+   },
+   "positive_rate_test": 0.1789,
+   "roc_auc": 0.918,
+   "pr_auc": 0.7572,
+   "thresholds_from_dev": {
+    "review": 0.3859,
+    "reject": 0.8967
+   },
+   "at_review": {
+    "threshold": 0.3859,
+    "precision": 0.5821,
+    "recall": 0.8082,
+    "f1": 0.6768,
+    "flagged_rate": 0.2484
+   },
+   "at_reject": {
+    "threshold": 0.8967,
+    "precision": 0.87,
+    "recall": 0.396,
+    "f1": 0.5443,
+    "flagged_rate": 0.0814
+   },
+   "at_0.5": {
+    "threshold": 0.5,
+    "precision": 0.6548,
+    "recall": 0.7529,
+    "f1": 0.7004,
+    "flagged_rate": 0.2057
+   }
+  },
+  "spam": {
+   "source": "ViSpamReviews (visolex/ViSpamReviews) - nhãn Label",
+   "n_train": 14306,
+   "n_dev": 1573,
+   "n_test": 3918,
+   "removed_duplicates_vs_train": {
+    "dev": 17,
+    "test": 56
+   },
+   "positive_rate_test": 0.2726,
+   "roc_auc": 0.9346,
+   "pr_auc": 0.8709,
+   "thresholds_from_dev": {
+    "review": 0.3475,
+    "reject": 0.7287
+   },
+   "at_review": {
+    "threshold": 0.3475,
+    "precision": 0.6826,
+    "recall": 0.8577,
+    "f1": 0.7602,
+    "flagged_rate": 0.3425
+   },
+   "at_reject": {
+    "threshold": 0.7287,
+    "precision": 0.8744,
+    "recall": 0.6713,
+    "f1": 0.7595,
+    "flagged_rate": 0.2093
+   },
+   "at_0.5": {
+    "threshold": 0.5,
+    "precision": 0.7734,
+    "recall": 0.8052,
+    "f1": 0.789,
+    "flagged_rate": 0.2838
+   }
+  }
+ }
+}

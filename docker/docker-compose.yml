@@ -1,0 +1,15 @@
+# Chạy từ thư mục ml/docker. /data chứa config.json, bản đồ đã cắt và file settings (xem README).
+services:
+  lisflood-api:
+    build: { context: .., dockerfile: docker/Dockerfile.lisflood }
+    image: floodai-lisflood
+    ports: ["127.0.0.1:8090:8090"]   # chỉ cho máy này; backend gọi http://127.0.0.1:8090/
+    volumes: ["${LISFLOOD_DATA:-../../datasets/lisflood_data}:/data"]
+    restart: unless-stopped
+
+  lisflood-runner:
+    image: floodai-lisflood
+    depends_on: [lisflood-api]
+    volumes: ["${LISFLOOD_DATA:-../../datasets/lisflood_data}:/data"]
+    command: ["sh", "-c", "while true; do python -m lisflood_glofas --config /data/config.json run; sleep 10800; done"]
+    restart: unless-stopped

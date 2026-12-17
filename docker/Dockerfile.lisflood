@@ -1,0 +1,19 @@
+# Môi trường LISFLOOD + PCRaster (conda-forge) cùng mã lisflood_glofas.
+# Dựng từ thư mục ml/:  docker build -f docker/Dockerfile.lisflood -t floodai-lisflood .
+FROM condaforge/miniforge3:latest
+
+# Python 3.10: LISFLOOD ghim thư viện cũ; chưa kiểm tra bản mới hơn.
+RUN mamba create -y -n lf -c conda-forge python=3.10 pcraster gdal netcdf4 numpy scipy && mamba clean -afy
+ENV PATH=/opt/conda/envs/lf/bin:$PATH
+
+RUN pip install --no-cache-dir lisflood-model httpx fastapi "uvicorn[standard]"
+
+WORKDIR /app
+COPY lisflood_glofas /app/lisflood_glofas
+ENV PYTHONPATH=/app PYTHONUNBUFFERED=1
+
+# Kiểm tra lúc dựng: lisflood và pcraster phải import được.
+RUN command -v lisflood && python -c "import pcraster, netCDF4; print('pcraster ok')"
+
+EXPOSE 8090
+CMD ["python", "-m", "lisflood_glofas", "--config", "/data/config.json", "serve", "--host", "0.0.0.0", "--port", "8090"]

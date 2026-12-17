@@ -1,0 +1,25 @@
+{
+ "n_train": 4590,
+ "n_valid": 466,
+ "removed_duplicates_vs_train": 44,
+ "positive_rate_valid": 0.1438,
+ "roc_auc": 0.9243,
+ "pr_auc": 0.7304,
+ "by_threshold": {
+  "0.5": {
+   "precision": 0.5733,
+   "recall": 0.6418,
+   "flagged_rate": 0.1609
+  },
+  "0.7": {
+   "precision": 0.7391,
+   "recall": 0.5075,
+   "flagged_rate": 0.0987
+  },
+  "0.85": {
+   "precision": 0.8846,
+   "recall": 0.3433,
+   "flagged_rate": 0.0558
+  }
+ }
+}
